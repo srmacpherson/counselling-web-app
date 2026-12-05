@@ -32,6 +32,17 @@ export function ClientDetailPage() {
     return new Date(booking.startsAt).getTime() < Date.now() || booking.status !== 'SCHEDULED';
   });
 
+  const handleDeleteClient = async () => {
+    if (!client) return;
+
+    const clientName = `${client.firstName} ${client.lastName ?? ''}`.trim() || 'Client';
+    if (!window.confirm(`Delete ${clientName}? This will permanently remove this client and their contact details.`)) return;
+
+    await api(`/api/admin/clients/${client.id}`, { method: 'DELETE' });
+    window.alert('Client deleted successfully.');
+    navigate('/admin');
+  };
+
   if (isLoading) return <main className="flex min-h-screen items-center justify-center bg-slate-100 text-slate-700">Loading client schedule…</main>;
   if (!client) return <Navigate to="/admin" replace />;
 
@@ -44,7 +55,10 @@ export function ClientDetailPage() {
             <h1 className="mt-2 text-2xl font-semibold text-slate-900">{client.firstName} {client.lastName ?? ''}</h1>
             <p className="mt-1 text-sm text-slate-500">{client.email ?? 'No email on file'}</p>
           </div>
-          <Link to="/admin" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700">Back to dashboard</Link>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/admin" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700">Back to dashboard</Link>
+            <button type="button" onClick={handleDeleteClient} className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100">Delete client</button>
+          </div>
         </header>
 
         <section className="mb-8 grid gap-6 lg:grid-cols-2">

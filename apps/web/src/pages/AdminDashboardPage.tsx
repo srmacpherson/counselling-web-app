@@ -21,6 +21,7 @@ export function AdminDashboardPage() {
     endsAt: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString().slice(0, 16),
     location: '', notes: '',
   });
+  const [openEnquiryActionId, setOpenEnquiryActionId] = useState<string | null>(null);
 
   const loadDashboard = async () => {
     const [dashboardResponse, enquiryResponse, clientResponse, bookingResponse, activityResponse] = await Promise.all([
@@ -45,15 +46,11 @@ export function AdminDashboardPage() {
   const handleLogout = async () => { await api('/api/auth/logout', { method: 'POST' }); navigate('/admin/login'); };
   const handleStatusChange = async (enquiryId: string, nextStatus: string) => {
     await api(`/api/admin/enquiries/${enquiryId}/status`, { method: 'PATCH', body: JSON.stringify({ status: nextStatus }) });
+    setOpenEnquiryActionId(null);
     await loadDashboard();
   };
   const handleConvertToClient = async (enquiryId: string) => {
     await api(`/api/admin/enquiries/${enquiryId}/convert-to-client`, { method: 'POST' });
-    await loadDashboard();
-  };
-  const handleDeleteClient = async (clientId: string, clientName: string) => {
-    if (!window.confirm(`Delete ${clientName}? This will permanently remove this client and their contact details.`)) return;
-    await api(`/api/admin/clients/${clientId}`, { method: 'DELETE' });
     await loadDashboard();
   };
   const handleCopyEmailClick = async (email: string | null) => {
@@ -68,6 +65,14 @@ export function AdminDashboardPage() {
     await api('/api/admin/bookings', { method: 'POST', body: JSON.stringify({ ...bookingForm, enquiryId: bookingForm.enquiryId || null }) });
     setBookingForm((current) => ({ ...current, enquiryId: '', location: '', notes: '' }));
     await loadDashboard();
+  };
+
+  const handleDeleteEnquiry = async (enquiryId: string) => {
+    if (!window.confirm('Are you sure you want to delete this enquiry? This action cannot be undone.')) return;
+    await api(`/api/admin/enquiries/${enquiryId}`, { method: 'DELETE' });
+    setOpenEnquiryActionId(null);
+    await loadDashboard();
+    window.alert('Enquiry deleted successfully.');
   };
 
   const upcomingBookings = bookings.filter((booking) =>
@@ -97,7 +102,7 @@ export function AdminDashboardPage() {
               <div key={enquiry.id} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                   <div><p className="font-medium text-slate-900">{enquiry.name}</p><div className="mt-1 flex items-center gap-2"><p className="text-sm text-slate-500">{enquiry.email ?? 'No email provided'}</p>{enquiry.email ? <button type="button" aria-label={`Copy email address ${enquiry.email}`} title={copiedEmail === enquiry.email ? 'Copied' : `Copy ${enquiry.email}`} onClick={() => handleCopyEmailClick(enquiry.email)} className={`inline-flex h-7 w-7 items-center justify-center rounded-md border ${copiedEmail === enquiry.email ? 'border-emerald-300 bg-emerald-50 text-emerald-700' : 'border-slate-300 bg-white text-slate-600'}`}>{copiedEmail === enquiry.email ? '✓' : '⧉'}</button> : null}</div></div>
-                  <div className="flex items-center gap-3"><span className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-800">{formatStatusLabel(enquiry.status, ENQUIRY_STATUS_LABELS)}</span><select className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-700" value={enquiry.status} onChange={(event) => handleStatusChange(enquiry.id, event.target.value)}><option value="NEW">New</option><option value="AWAITING_RESPONSE">Awaiting response</option><option value="CONVERTED_TO_CLIENT">Converted to client</option><option value="CLOSED">Closed</option><option value="SPAM">Spam</option></select></div>
+                  <div className="relative flex items-center gap-3"><span className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-800">{formatStatusLabel(enquiry.status, ENQUIRY_STATUS_LABELS)}</span><button type="button" onClick={() => setOpenEnquiryActionId(openEnquiryActionId === enquiry.id ? null : enquiry.id)} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Action</button>{openEnquiryActionId === enquiry.id && <div className="absolute right-0 top-full z-10 mt-2 w-52 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg"><p className="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Change status</p>{['NEW', 'AWAITING_RESPONSE', 'CONVERTED_TO_CLIENT', 'CLOSED', 'SPAM'].map((status) => <button key={status} type="button" onClick={() => handleStatusChange(enquiry.id, status)} className={`block w-full px-3 py-2 text-left text-sm hover:bg-slate-50 ${enquiry.status === status ? 'font-medium text-brand-700' : 'text-slate-700'}`}>{formatStatusLabel(status, ENQUIRY_STATUS_LABELS)}</button>) }<div className="my-1 border-t border-slate-200" /><button type="button" onClick={() => handleDeleteEnquiry(enquiry.id)} className="block w-full px-3 py-2 text-left text-sm text-rose-700 hover:bg-rose-50">Delete enquiry</button></div>}</div>
                 </div>
                 <p className="mt-3 text-sm text-slate-600">{enquiry.message ?? 'No message provided.'}</p>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-slate-500">Received {new Date(enquiry.receivedAt).toLocaleString()}</p>{!enquiry.clientId ? <button type="button" onClick={() => handleConvertToClient(enquiry.id)} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white">Convert to client</button> : <span className="text-xs font-medium text-emerald-700">Client created</span>}</div>
@@ -109,7 +114,7 @@ export function AdminDashboardPage() {
         <section className="mt-8 grid gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Clients</p><h2 className="mt-2 text-xl font-semibold text-slate-900">Active client list</h2>
             <div className="mt-4 space-y-3">{clients.length === 0 ? <p className="text-sm text-slate-500">No clients yet.</p> : clients.map((client) => (
-              <div key={client.id} className="rounded-xl border border-slate-200 bg-slate-50 p-3"><div className="flex items-center justify-between gap-3"><div><p className="font-medium text-slate-900">{client.firstName} {client.lastName ?? ''}</p><p className="text-sm text-slate-500">{client.email ?? 'No email provided'}</p></div><div className="flex items-center gap-2"><Link to={`/admin/clients/${client.id}`} className="rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800">View schedule</Link><button type="button" onClick={() => handleDeleteClient(client.id, `${client.firstName} ${client.lastName ?? ''}`.trim() || 'Client')} className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700">Delete</button></div></div><p className="mt-2 text-xs text-slate-500">{client.bookings?.filter((booking) => booking.status !== 'CANCELLED').length ?? 0} upcoming bookings</p></div>
+              <div key={client.id} className="rounded-xl border border-slate-200 bg-slate-50 p-3"><div className="flex items-center justify-between gap-3"><div><p className="font-medium text-slate-900">{client.firstName} {client.lastName ?? ''}</p><p className="text-sm text-slate-500">{client.email ?? 'No email provided'}</p></div><div className="flex items-center gap-2"><Link to={`/admin/clients/${client.id}`} className="rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800">View profile</Link></div></div><p className="mt-2 text-xs text-slate-500">{client.bookings?.filter((booking) => booking.status !== 'CANCELLED').length ?? 0} upcoming bookings</p></div>
             ))}</div>
           </div>
 

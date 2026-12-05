@@ -74,16 +74,18 @@ export function BookingCard({
       {booking.location ? <p className="mt-1 text-sm text-slate-500">Location: {booking.location}</p> : null}
       {booking.notes ? <p className="mt-1 text-sm text-slate-500">Notes: {booking.notes}</p> : null}
 
-      <div className="mt-4 grid gap-3 md:grid-cols-2">
-        <label className="block text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
-          Start
-          <input type="datetime-local" value={rescheduleForm.startsAt} onChange={(event) => setRescheduleForm((current) => ({ ...current, startsAt: event.target.value }))} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900" />
-        </label>
-        <label className="block text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
-          End
-          <input type="datetime-local" value={rescheduleForm.endsAt} onChange={(event) => setRescheduleForm((current) => ({ ...current, endsAt: event.target.value }))} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900" />
-        </label>
-      </div>
+      {!isPrevious ? (
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <label className="block text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
+            Start
+            <input type="datetime-local" value={rescheduleForm.startsAt} onChange={(event) => setRescheduleForm((current) => ({ ...current, startsAt: event.target.value }))} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900" />
+          </label>
+          <label className="block text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
+            End
+            <input type="datetime-local" value={rescheduleForm.endsAt} onChange={(event) => setRescheduleForm((current) => ({ ...current, endsAt: event.target.value }))} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900" />
+          </label>
+        </div>
+      ) : null}
 
       <div className="mt-4 flex flex-wrap gap-2">
         {isPrevious && booking.status === 'SCHEDULED' ? (

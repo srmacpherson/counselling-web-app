@@ -606,3 +606,36 @@ adminEnquiriesRouter.post('/bookings', requireAdmin, async (req, res) => {
     booking,
   });
 });
+
+adminEnquiriesRouter.delete('/enquiries/:id', requireAdmin, async (req, res) => {
+  const enquiryId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+  const enquiry = await prisma.enquiry.findUnique({
+    where: { id: enquiryId },
+  });
+
+  if (!enquiry) {
+    res.status(404).json({
+      ok: false,
+      message: 'Enquiry not found.',
+    });
+    return;
+  }
+
+  await prisma.enquiry.delete({
+    where: { id: enquiryId },
+  });
+
+  await createAuditEvent({
+    entityType: 'ENQUIRY',
+    entityId: enquiryId,
+    action: 'ENQUIRY_DELETED',
+    details: `Deleted enquiry from ${enquiry.name}`,
+    adminUserId: req.admin?.id ?? null,
+    clientId: enquiry.clientId,
+  });
+
+  res.json({
+    ok: true,
+    deletedEnquiryId: enquiryId,
+  });
+});
