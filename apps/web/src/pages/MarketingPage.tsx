@@ -54,7 +54,17 @@ export function MarketingPage() {
         </a>
         <span className="mb-4 inline-flex w-fit rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Counselling practice</span>
         <div className="flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between">
-          <h1 className="max-w-3xl text-5xl font-semibold leading-tight tracking-tight text-slate-900 md:text-7xl">Hey, I'm Mike. I'm here to offer a space where you can be supported, talk openly, and feel understood.</h1>
+          <h1 className="max-w-3xl text-5xl font-semibold leading-tight tracking-tight text-slate-900 md:text-7xl">
+            Hey, I'm Mike. 
+            <br />
+            <br />
+            I'm here to offer a space where you can
+            <br />
+            be supported, 
+            <br />
+            talk openly, 
+            <br />
+            and feel understood.</h1>
           <img
             src="/mike-profile.png"
             alt="Mike, counsellor"
