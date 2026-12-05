@@ -40,25 +40,37 @@ export function MarketingPage() {
 
   return (
     <main className="min-h-screen bg-stone-50 text-slate-800">
-      <section className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 py-16">
+      <section className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 py-16">
+        <a
+          href="/admin/login"
+          aria-label="Admin login"
+          title="Admin login"
+          className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-brand-200 bg-brand-50 text-brand-800 transition hover:bg-brand-100"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c.4-4.3 3.3-7 8-7s7.6 2.7 8 7H4Z" />
+          </svg>
+        </a>
         <span className="mb-4 inline-flex w-fit rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Counselling practice</span>
-        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-slate-900 md:text-6xl">Calm, professional support for life&apos;s difficult moments.</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">This public-facing website is being scaffolded for Mike&apos;s counselling practice. The first milestone establishes a responsive marketing site, a secure admin login and a production-minded data model.</p>
+        <div className="flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between">
+          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-slate-900 md:text-6xl">Hey, I'm Mike. I'm here to offer a space where you can be supported, talk openly, and feel understood.</h1>
+          <img
+            src="/mike-profile.png"
+            alt="Mike, counsellor"
+            className="aspect-square w-48 shrink-0 rounded-full object-cover object-top sm:w-52 md:w-56"
+          />
+        </div>
         <div className="mt-8 flex flex-wrap gap-4">
           <a href="#contact" className="rounded-full bg-brand-700 px-6 py-3 text-sm font-medium text-white shadow-soft transition hover:bg-brand-800">Get in touch</a>
           <a href="#about" className="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50">Learn more</a>
-          <a href="/admin/login" className="rounded-full border border-brand-200 bg-brand-50 px-6 py-3 text-sm font-medium text-brand-800 transition hover:bg-brand-100">Admin login</a>
         </div>
       </section>
 
       <section id="about" className="mx-auto max-w-6xl px-6 py-20">
         <div className="grid gap-8 rounded-3xl border border-slate-200 bg-white p-8 shadow-soft lg:grid-cols-[1fr_2fr]">
           <div>
-            <img
-              src="/mike-profile.png"
-              alt="Mike, counsellor"
-              className="mb-6 aspect-square w-full rounded-full object-cover object-top"
-            />
+            
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">About me</p>
             <h2 className="mt-2 text-3xl font-semibold text-slate-900">A calm, collaborative approach</h2>
           </div>
