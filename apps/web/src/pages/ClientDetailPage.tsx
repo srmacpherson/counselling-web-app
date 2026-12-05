@@ -26,10 +26,10 @@ export function ClientDetailPage() {
   }, [clientId, navigate]);
 
   const upcomingBookings = (client?.bookings ?? []).filter((booking) => {
-    return new Date(booking.startsAt).getTime() >= Date.now() && booking.status !== 'CANCELLED';
+    return new Date(booking.startsAt).getTime() >= Date.now() && booking.status === 'SCHEDULED';
   });
   const previousBookings = (client?.bookings ?? []).filter((booking) => {
-    return new Date(booking.startsAt).getTime() < Date.now() || booking.status === 'CANCELLED';
+    return new Date(booking.startsAt).getTime() < Date.now() || booking.status !== 'SCHEDULED';
   });
 
   if (isLoading) return <main className="flex min-h-screen items-center justify-center bg-slate-100 text-slate-700">Loading client schedule…</main>;
@@ -75,7 +75,7 @@ export function ClientDetailPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Previous bookings</p>
             <div className="mt-4 space-y-3">
-              {previousBookings.length === 0 ? <p className="text-sm text-slate-500">No previous bookings.</p> : previousBookings.map((booking) => <BookingCard key={booking.id} booking={booking} onRefresh={loadClient} showClientName={false} />)}
+              {previousBookings.length === 0 ? <p className="text-sm text-slate-500">No previous bookings.</p> : previousBookings.map((booking) => <BookingCard key={booking.id} booking={booking} onRefresh={loadClient} showClientName={false} isPrevious />)}
             </div>
           </div>
         </section>

@@ -8,10 +8,12 @@ export function BookingCard({
   booking,
   onRefresh,
   showClientName = true,
+  isPrevious = false,
 }: {
   booking: Booking;
   onRefresh: () => Promise<void>;
   showClientName?: boolean;
+  isPrevious?: boolean;
 }) {
   const [rescheduleForm, setRescheduleForm] = useState({
     startsAt: new Date(booking.startsAt).toISOString().slice(0, 16),
@@ -39,6 +41,14 @@ export function BookingCard({
 
   const handleCancel = async () => {
     await api(`/api/admin/bookings/${booking.id}/cancel`, { method: 'POST' });
+    await onRefresh();
+  };
+
+  const handleStatusChange = async (status: 'COMPLETED' | 'NO_SHOW') => {
+    await api(`/api/admin/bookings/${booking.id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
     await onRefresh();
   };
 
@@ -76,10 +86,20 @@ export function BookingCard({
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={handleReschedule} className="rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-brand-800">Reschedule</button>
-        <button type="button" onClick={handleCancel} disabled={booking.status === 'CANCELLED'} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60">
-          {booking.status === 'CANCELLED' ? 'Cancelled' : 'Cancel'}
-        </button>
+        {isPrevious && booking.status === 'SCHEDULED' ? (
+          <>
+            <button type="button" onClick={() => handleStatusChange('COMPLETED')} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-700">Complete</button>
+            <button type="button" onClick={() => handleStatusChange('NO_SHOW')} className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 transition hover:bg-amber-100">No show</button>
+          </>
+        ) : null}
+        {!isPrevious ? (
+          <>
+            <button type="button" onClick={handleReschedule} className="rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-brand-800">Reschedule</button>
+            <button type="button" onClick={handleCancel} disabled={booking.status === 'CANCELLED'} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60">
+              {booking.status === 'CANCELLED' ? 'Cancelled' : 'Cancel'}
+            </button>
+          </>
+        ) : null}
       </div>
     </div>
   );

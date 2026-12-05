@@ -70,6 +70,13 @@ export function AdminDashboardPage() {
     await loadDashboard();
   };
 
+  const upcomingBookings = bookings.filter((booking) =>
+      new Date(booking.startsAt).getTime() >= Date.now() && booking.status === 'SCHEDULED'
+    );
+    const previousBookings = bookings.filter((booking) =>
+      new Date(booking.startsAt).getTime() < Date.now() || booking.status !== 'SCHEDULED'
+    );
+
   return (
     <main className="min-h-screen bg-slate-100 p-6 text-slate-800">
       <div className="mx-auto max-w-6xl">
@@ -119,7 +126,23 @@ export function AdminDashboardPage() {
           </form>
         </section>
 
-        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Schedule</p><h2 className="mt-2 text-xl font-semibold text-slate-900">Upcoming bookings</h2><div className="mt-4 space-y-3">{bookings.length === 0 ? <p className="text-sm text-slate-500">No bookings scheduled.</p> : bookings.filter((booking) => booking.status !== 'CANCELLED').map((booking) => <BookingCard key={booking.id} booking={booking} onRefresh={loadDashboard} />)}</div></section>
+        <section className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Schedule</p>
+            <h2 className="mt-2 text-xl font-semibold text-slate-900">Upcoming bookings</h2>
+            <div className="mt-4 space-y-3">
+              {upcomingBookings.length === 0 ? <p className="text-sm text-slate-500">No upcoming bookings.</p> : upcomingBookings.map((booking) => <BookingCard key={booking.id} booking={booking} onRefresh={loadDashboard} />)}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">History</p>
+            <h2 className="mt-2 text-xl font-semibold text-slate-900">Previous bookings</h2>
+            <div className="mt-4 space-y-3">
+              {previousBookings.length === 0 ? <p className="text-sm text-slate-500">No previous bookings.</p> : previousBookings.map((booking) => <BookingCard key={booking.id} booking={booking} onRefresh={loadDashboard} isPrevious />)}
+            </div>
+          </div>
+        </section>
 
         <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Audit trail</p><h2 className="mt-2 text-xl font-semibold text-slate-900">Recent admin activity</h2><div className="mt-4 space-y-3">{activity.auditEvents.length === 0 ? <p className="text-sm text-slate-500">No recent actions.</p> : activity.auditEvents.map((event) => <div key={event.id} className="rounded-xl border border-slate-200 bg-slate-50 p-3"><p className="font-medium text-slate-900">{event.action}</p><p className="text-sm text-slate-500">{event.details ?? 'No details provided.'}</p><p className="mt-1 text-xs text-slate-400">{new Date(event.createdAt).toLocaleString()}</p></div>)}</div></section>
       </div>
