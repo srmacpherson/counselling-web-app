@@ -54,6 +54,11 @@ export function MarketingPage() {
       <section id="about" className="mx-auto max-w-6xl px-6 py-20">
         <div className="grid gap-8 rounded-3xl border border-slate-200 bg-white p-8 shadow-soft lg:grid-cols-[1fr_2fr]">
           <div>
+            <img
+              src="/mike-profile.png"
+              alt="Mike, counsellor"
+              className="mb-6 aspect-square w-full rounded-full object-cover object-top"
+            />
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">About me</p>
             <h2 className="mt-2 text-3xl font-semibold text-slate-900">A calm, collaborative approach</h2>
           </div>
