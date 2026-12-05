@@ -39,13 +39,13 @@ export function MarketingPage() {
   };
 
   return (
-    <main className="min-h-screen bg-stone-50 text-slate-800">
+    <main className="min-h-screen bg-[#fbfaf6] text-[#344238]">
       <section className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 py-16">
         <a
           href="/admin/login"
           aria-label="Admin login"
           title="Admin login"
-          className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-brand-200 bg-brand-50 text-brand-800 transition hover:bg-brand-100"
+          className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-[#b4c39f] bg-[#fffdf8] text-[#465943] transition hover:bg-[#edf1e7]"
         >
           <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" aria-hidden="true">
             <circle cx="12" cy="8" r="4" />
@@ -54,16 +54,16 @@ export function MarketingPage() {
         </a>
         <span className="mb-4 inline-flex w-fit rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Counselling practice</span>
         <div className="flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between">
-          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-slate-900 md:text-6xl">Hey, I'm Mike. I'm here to offer a space where you can be supported, talk openly, and feel understood.</h1>
+          <h1 className="max-w-3xl text-5xl font-semibold leading-tight tracking-tight text-slate-900 md:text-7xl">Hey, I'm Mike. I'm here to offer a space where you can be supported, talk openly, and feel understood.</h1>
           <img
             src="/mike-profile.png"
             alt="Mike, counsellor"
-            className="aspect-square w-48 shrink-0 rounded-full object-cover object-top sm:w-52 md:w-56"
+            className="aspect-square w-56 shrink-0 rounded-full object-cover object-top sm:w-60 md:w-72"
           />
         </div>
         <div className="mt-8 flex flex-wrap gap-4">
-          <a href="#contact" className="rounded-full bg-brand-700 px-6 py-3 text-sm font-medium text-white shadow-soft transition hover:bg-brand-800">Get in touch</a>
-          <a href="#about" className="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50">Learn more</a>
+          <a href="#contact" className="rounded-full bg-[#597052] px-6 py-3 text-sm font-medium text-white shadow-soft transition hover:bg-[#465943]">Get in touch</a>
+          <a href="#about" className="rounded-full border border-[#b4c39f] bg-[#fffdf8] px-6 py-3 text-sm font-medium text-[#465943] transition hover:bg-[#edf1e7]">Learn more</a>
         </div>
       </section>
 
@@ -72,9 +72,9 @@ export function MarketingPage() {
           <div>
             
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">About me</p>
-            <h2 className="mt-2 text-3xl font-semibold text-slate-900">A calm, collaborative approach</h2>
+            <h2 className="mt-3 text-4xl font-semibold text-slate-900">A calm, collaborative approach</h2>
           </div>
-          <div className="space-y-5 text-base leading-8 text-slate-600">
+          <div className="space-y-6 text-lg leading-9 text-slate-600 md:text-xl">
             <p>Hey, I'm Mike. I'm a kind, open minded and approachable person. I'm here to offer a space where you can be supported, talk openly, and feel understood.</p>
             <p>I bring a person-centred approach rooted in empathy, clarity, and respect for each individuals' journey. I excel at creating a calm, caring, non-judgemental space that cultivates a strong therapeutic relationship with clients.</p>
             <p>Currently I am offering online sessions via Zoom, and these sessions will be 50 minutes long. I typically work with a planned amount of sessions with a client of between 6 to 12 sessions. This is verbally agreed during our free-of-cost initial chat. This number of sessions can be extended if we both feel it is appropriate when nearing the time.</p>
@@ -86,10 +86,10 @@ export function MarketingPage() {
       <section id="qualifications" className="mx-auto max-w-6xl px-6 pb-20">
         <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-soft">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Training, qualifications &amp; experience</p>
-          <h2 className="mt-2 text-3xl font-semibold text-slate-900">Professional experience and specialist insight</h2>
+          <h2 className="mt-3 text-4xl font-semibold text-slate-900">Professional experience and specialist insight</h2>
 
           <div className="mt-8 grid gap-8 lg:grid-cols-[2fr_1fr]">
-            <div className="space-y-5 text-base leading-8 text-slate-600">
+            <div className="space-y-6 text-lg leading-9 text-slate-600 md:text-xl">
               <p>I bring specialist insight into gambling and gaming-related challenges, informed by clinical work and seven years of experience engaging with young people in the amateur esports scene. This background has proven invaluable in building rapport with my youngest clients.</p>
               <p>My knowledge of how companies and online gaming culture can encourage gambling or obsessive play has helped me build trust and understanding—both vital parts of a therapeutic relationship.</p>
               <p>However, my practice is not limited to gaming, gambling, or addiction. I work with a wide variety of concerns, including anxiety, depression, grief, identity struggles, life transitions, relationship difficulties, self-esteem, stress, trauma, workplace pressure, and more.</p>
@@ -150,7 +150,7 @@ export function MarketingPage() {
 
       <section id="availability" className="mx-auto max-w-6xl px-6 pb-20">
         <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-soft">
-          <div className="mb-8"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Availability</p><h2 className="mt-2 text-3xl font-semibold text-slate-900">When I work</h2></div>
+          <div className="mb-8"><p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-700">Availability</p><h2 className="mt-3 text-4xl font-semibold text-slate-900">When I work</h2></div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] border-separate border-spacing-2 text-center" aria-label="Mike's weekly availability">
               <thead><tr><th className="p-2 text-left text-sm font-semibold text-slate-600">Time</th>{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => <th key={day} scope="col" className="rounded-lg bg-slate-100 p-3 text-sm font-semibold text-slate-700">{day}</th>)}</tr></thead>
@@ -187,7 +187,7 @@ export function MarketingPage() {
 
       <section id="contact" className="mx-auto max-w-6xl px-6 pb-20">
         <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-soft">
-          <div className="mb-6"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">Contact</p><h2 className="mt-2 text-3xl font-semibold text-slate-900">Ask a question or request a first appointment</h2></div>
+          <div className="mb-6"><p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-700">Contact</p><h2 className="mt-3 text-4xl font-semibold text-slate-900">Ask a question or request a first appointment</h2></div>
           <form className="grid gap-4 md:grid-cols-2" onSubmit={handleSubmit}>
             <label className="block text-sm font-medium text-slate-700">Name
               <input className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-slate-900" value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} required />
@@ -206,7 +206,7 @@ export function MarketingPage() {
             </label>
             {successMessage ? <p className="text-sm text-emerald-600 md:col-span-2">{successMessage}</p> : null}
             {errorMessage ? <p className="text-sm text-red-600 md:col-span-2">{errorMessage}</p> : null}
-            <button type="submit" disabled={isSubmitting} className="rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-70 md:col-span-2">{isSubmitting ? 'Sending…' : 'Send enquiry'}</button>
+            <button type="submit" disabled={isSubmitting} className="rounded-lg bg-[#597052] px-4 py-2.5 text-sm font-medium text-white shadow-soft transition hover:bg-[#465943] disabled:opacity-70 md:col-span-2">{isSubmitting ? 'Sending…' : 'Send enquiry'}</button>
           </form>
         </div>
       </section>
