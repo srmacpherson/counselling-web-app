@@ -639,3 +639,32 @@ adminEnquiriesRouter.delete('/enquiries/:id', requireAdmin, async (req, res) => 
     deletedEnquiryId: enquiryId,
   });
 });
+
+adminEnquiriesRouter.get('/overview', requireAdmin, async (_req, res) => {
+  const [openEnquiries, upcomingSessions, enquiries, clients, bookings, auditEvents] = await Promise.all([
+    prisma.enquiry.count({ where: { status: { in: ['NEW', 'AWAITING_RESPONSE'] } } }),
+    prisma.booking.count({ where: { startsAt: { gte: new Date() }, status: 'SCHEDULED' } }),
+    prisma.enquiry.findMany({
+      orderBy: { receivedAt: 'desc' },
+      include: { bookings: { orderBy: { startsAt: 'asc' } } },
+    }),
+    prisma.client.findMany({
+      orderBy: { createdAt: 'desc' },
+      include: { bookings: { orderBy: { startsAt: 'asc' } } },
+    }),
+    prisma.booking.findMany({
+      orderBy: { startsAt: 'asc' },
+      include: { client: true, enquiry: true },
+    }),
+    prisma.auditEvent.findMany({ orderBy: { createdAt: 'desc' }, take: 10 }),
+  ]);
+
+  res.json({
+    ok: true,
+    stats: { openEnquiries, upcomingSessions },
+    enquiries,
+    clients,
+    bookings,
+    auditEvents,
+  });
+});

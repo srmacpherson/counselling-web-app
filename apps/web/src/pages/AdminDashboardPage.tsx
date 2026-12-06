@@ -24,23 +24,30 @@ export function AdminDashboardPage() {
   const [openEnquiryActionId, setOpenEnquiryActionId] = useState<string | null>(null);
 
   const loadDashboard = async () => {
-    const [dashboardResponse, enquiryResponse, clientResponse, bookingResponse, activityResponse] = await Promise.all([
-      api<{ stats: DashboardStats }>('/api/admin/dashboard'),
-      api<{ enquiries: Enquiry[] }>('/api/admin/enquiries'),
-      api<{ clients: Client[] }>('/api/admin/clients'),
-      api<{ bookings: Booking[] }>('/api/admin/bookings'),
-      api<{ auditEvents: AuditEvent[] }>('/api/admin/activity'),
-    ]);
-    setStats(dashboardResponse.stats);
-    setEnquiries(enquiryResponse.enquiries);
-    setClients(clientResponse.clients);
-    setBookings(bookingResponse.bookings);
-    setActivity({ auditEvents: activityResponse.auditEvents });
+    const overview = await api<{
+      stats: DashboardStats;
+      enquiries: Enquiry[];
+      clients: Client[];
+      bookings: Booking[];
+      auditEvents: AuditEvent[];
+    }>('/api/admin/overview');
+
+    setStats(overview.stats);
+    setEnquiries(overview.enquiries);
+    setClients(overview.clients);
+    setBookings(overview.bookings);
+    setActivity({ auditEvents: overview.auditEvents });
   };
 
   useEffect(() => {
     api<{ user: User }>('/api/admin/me').then((response) => setUser(response.user)).catch(() => navigate('/admin/login'));
     loadDashboard().catch(() => navigate('/admin/login'));
+
+    const keepAliveInterval = window.setInterval(() => {
+      fetch('/health', { credentials: 'include' }).catch(() => undefined);
+    }, 5 * 60 * 1000);
+
+    return () => window.clearInterval(keepAliveInterval);
   }, [navigate]);
 
   const handleLogout = async () => { await api('/api/auth/logout', { method: 'POST' }); navigate('/admin/login'); };
