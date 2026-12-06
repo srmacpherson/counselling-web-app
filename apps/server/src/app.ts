@@ -71,7 +71,9 @@ app.get('/api/health', (_req, res) => {
 
 // Serve the Vite frontend from the same deployed service in production.
 const webDistCandidates = [
+  resolve(process.cwd(), 'apps/server/dist/public'),
   resolve(process.cwd(), 'apps/web/dist'),
+  fileURLToPath(new URL('../dist/public/', import.meta.url)),
   fileURLToPath(new URL('../../web/dist/', import.meta.url)),
 ];
 const webDist = webDistCandidates.find((candidate) => existsSync(resolve(candidate, 'index.html')));

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "npm run build --prefix ../web && prisma generate && tsc -p tsconfig.json",
+    "build": "npm run build --prefix ../web && prisma generate && tsc -p tsconfig.json && node -e \"const fs=require('node:fs');fs.rmSync('dist/public',{recursive:true,force:true});fs.cpSync('../web/dist','dist/public',{recursive:true})\"",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
