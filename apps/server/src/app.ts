@@ -3,6 +3,9 @@ import cors from 'cors';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { env } from './config/env.js';
 import { authRouter } from './routes/auth.js';
 import { adminEnquiriesRouter, publicEnquiriesRouter } from './routes/enquiries.js';
@@ -65,5 +68,15 @@ app.get('/api/health', (_req, res) => {
     environment: env.NODE_ENV,
   });
 });
+
+// Serve the Vite frontend from the same deployed service in production.
+const webDist = fileURLToPath(new URL('../../web/dist/', import.meta.url));
+
+if (env.NODE_ENV === 'production' && existsSync(webDist)) {
+  app.use(express.static(webDist));
+  app.get('*', (_req, res) => {
+    res.sendFile(resolve(webDist, 'index.html'));
+  });
+}
 
 export default app;
