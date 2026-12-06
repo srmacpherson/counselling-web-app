@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/bookingcard.tsx","./src/components/protectedadminroute.tsx","./src/lib/api.ts","./src/lib/statuslabels.ts","./src/pages/admindashboardpage.tsx","./src/pages/adminloginpage.tsx","./src/pages/clientdetailpage.tsx","./src/pages/marketingpage.tsx"],"version":"5.9.3"}

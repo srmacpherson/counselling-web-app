@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:4000';
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/$/, '');
 
 // Sends a credentialed request and converts failures into readable errors.
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {

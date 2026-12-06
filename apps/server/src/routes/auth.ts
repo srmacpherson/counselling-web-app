@@ -14,7 +14,7 @@ function setSessionCookie(res: { cookie: (...args: any[]) => any }, sessionToken
   res.cookie(env.COOKIE_NAME, sessionToken, {
     httpOnly: true,
     secure: env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax',
     path: '/',
     maxAge: sessionDurationMs,
   });
