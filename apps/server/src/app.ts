@@ -70,11 +70,21 @@ app.get('/api/health', (_req, res) => {
 });
 
 // Serve the Vite frontend from the same deployed service in production.
-const webDist = fileURLToPath(new URL('../../web/dist/', import.meta.url));
+const webDistCandidates = [
+  resolve(process.cwd(), 'apps/web/dist'),
+  fileURLToPath(new URL('../../web/dist/', import.meta.url)),
+];
+const webDist = webDistCandidates.find((candidate) => existsSync(resolve(candidate, 'index.html')));
 
-if (env.NODE_ENV === 'production' && existsSync(webDist)) {
+if (env.NODE_ENV === 'production' && webDist) {
   app.use(express.static(webDist));
-  app.get('*', (_req, res) => {
+
+  app.get('*', (req, res) => {
+    if (req.path.startsWith('/assets/')) {
+      res.status(404).send('Frontend asset not found');
+      return;
+    }
+
     res.sendFile(resolve(webDist, 'index.html'));
   });
 }
