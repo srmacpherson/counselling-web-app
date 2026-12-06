@@ -1,4 +1,7 @@
-const API_BASE = (import.meta.env.VITE_API_URL || window.location.origin).replace(/\/$/, '');
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? 'http://localhost:4000' : window.location.origin)
+).replace(/\/$/, '');
 
 // Sends a credentialed request and converts failures into readable errors.
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
