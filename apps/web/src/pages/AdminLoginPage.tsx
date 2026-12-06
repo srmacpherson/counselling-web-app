@@ -6,8 +6,8 @@ import type { User } from '../types';
 // Displays the sign-in form and starts an authenticated admin session.
 export function AdminLoginPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('admin@example.com');
-  const [password, setPassword] = useState('ChangeMeStronglyBeforeUse123!');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 

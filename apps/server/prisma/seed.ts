@@ -30,6 +30,25 @@ async function main() {
     return;
   }
 
+  // temporary code to remove legacy email
+  const legacyAdmin = adminEmail !== 'admin@example.com'
+    ? await prisma.adminUser.findUnique({ where: { email: 'admin@example.com' } })
+    : null;
+
+  if (legacyAdmin) {
+    await prisma.adminUser.update({
+      where: { id: legacyAdmin.id },
+      data: {
+        email: adminEmail,
+        passwordHash: await argon2.hash(adminPassword),
+        name: 'Mike',
+      },
+    });
+
+    console.log(`Legacy admin replaced with ${adminEmail}`);
+    return;
+  }
+
   const passwordHash = await argon2.hash(adminPassword);
 
   await prisma.adminUser.create({
